@@ -9,10 +9,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../data/models/error_model.dart';
 
-
-
-
-
 part 'network_exceptions.freezed.dart';
 
 @freezed
@@ -153,7 +149,13 @@ abstract class NetworkExceptions with _$NetworkExceptions implements Exception {
           }
         } else if (error is SocketException) {
           networkExceptions = const NetworkExceptions.noInternetConnection();
-        } else {
+        }
+        else if (error is UnprocessableEntity){
+          networkExceptions= NetworkExceptions.unprocessableEntity(
+            error.reason
+          );
+        }
+        else {
           networkExceptions = const NetworkExceptions.unexpectedError();
         }
         return networkExceptions;

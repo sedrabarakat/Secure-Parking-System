@@ -12,7 +12,7 @@ class ToastHelper{
      required String msg
 }){
     return  BotToast.showNotification(
-      backgroundColor: ColorsManager.black,
+      backgroundColor: ColorsManager.primary,
       margin: EdgeInsets.symmetric(horizontal: 20.h),
       title: (_) => Text("$msg",
         style: StyleManager.mediumPoppinsStyle(

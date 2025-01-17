@@ -50,7 +50,7 @@ class StyleManager {
       {Color color = Colors.white, double ? fontSize }) {
     return TextStyle(
         color: color,
-        fontSize: fontSize ?? 17.sp,
+        fontSize: fontSize ?? 20.sp,
         fontWeight: FontWeightManager.bold,
         fontFamily: FontManager.poppinsFont);
   }
@@ -59,7 +59,7 @@ class StyleManager {
       {Color color = Colors.white, double ? fontSize }) {
     return TextStyle(
         color: color,
-        fontSize: fontSize ?? 16.sp,
+        fontSize: fontSize ?? 17.sp,
         fontWeight: FontWeightManager.semiBold,
         fontFamily: FontManager.poppinsFont);
   }
@@ -77,7 +77,7 @@ class StyleManager {
       {Color  ? color, double ? fontSize}) {
     return TextStyle(
         color: color ?? ColorsManager.gray,
-        fontSize: fontSize ?? 14.sp,
+        fontSize: fontSize ?? 16.sp,
         fontWeight: FontWeightManager.light,
         fontFamily: FontManager.poppinsFont);
   }

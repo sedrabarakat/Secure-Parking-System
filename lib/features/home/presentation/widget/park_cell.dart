@@ -1,0 +1,80 @@
+import 'dart:convert';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:information_security/core/helpers/encrypte_helper/aes_encreptor.dart';
+import 'package:information_security/core/theme/colors.dart';
+import 'package:information_security/core/utils/box_decoration_manager.dart';
+import 'package:information_security/core/widgets/custom_elevated_button.dart';
+import 'package:information_security/features/home/presentation/bloc/bloc.dart';
+import '../../../../core/utils/style_manager.dart';
+import '../../data/model/park_model.dart';
+import '../bloc/event.dart';
+
+Widget parkCell({required BuildContext context, required ParkModel park}) {
+  return Container(
+    height: 100.h,
+    width: 40.w,
+    decoration: BoxDecorationManager.roundedBorder20(
+        color: ColorsManager.primary.withOpacity(.2)),
+    child: Row(
+      children: [
+        SizedBox(
+          width: 20.w,
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              "Park Number : ${park.spotNumber}",
+              style: StyleManager.mediumPoppinsStyle(color: ColorsManager.gray),
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              park.status,
+              style: StyleManager.mediumPoppinsStyle(color: ColorsManager.gray),
+              overflow: TextOverflow.ellipsis,
+            )
+          ],
+        ),
+        SizedBox(
+          width: 100.w,
+        ),
+        if (park.status == "available")
+          CustomElevatedButton(
+            onPressed: () {
+              showTimePicker(
+                context: context,
+                initialTime: TimeOfDay.now(),
+              ).then((time) {
+                if (time != null) {
+                  DateTime dateTime = DateTime(
+                    DateTime.now().year,
+                    DateTime.now().month,
+                    DateTime.now().day,
+                    time.hour,
+                    time.minute,
+                  );
+                  HomeBloc.get(context).add(ReserveParkEvent(dateTime.toString(), park.spotNumber));
+                }
+              });
+            },
+            label: "Reserve",
+            borderRadius: 10,
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
+            minimumSize: Size(40.w, 40.h),
+          )
+      ],
+    ),
+  );
+}
+
+//print(base64Encode(AESEncryptHelper().key.bytes));
+//                   print(AESEncryptHelper().iv.bytes);
+//                   var ss= AESEncryptHelper().encrypt(dateTime.toString());
+//                   var s=AESEncryptHelper().encrypt(park.spotNumber);
+//                   print(AESEncryptHelper().encrypt(dateTime.toString()));
+//                   print(AESEncryptHelper().encrypt(park.spotNumber));
+//                   print(AESEncryptHelper().decrypt(ss));
+//                   print(AESEncryptHelper().decrypt(s));

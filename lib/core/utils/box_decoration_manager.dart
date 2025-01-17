@@ -50,6 +50,13 @@ static BoxDecoration circleShape({Color? color}){
     );
   }
 
+  static BoxDecoration rectangleShape({Color? color}){
+    return BoxDecoration(
+      shape: BoxShape.rectangle,
+      color: color ?? ColorsManager.white,
+    );
+  }
+
   static List<BoxShadow> shadowList({Color? color,
     double ? spreadRadius,
     double ? blurRadius,
@@ -68,8 +75,8 @@ static BoxDecoration circleShape({Color? color}){
   static BoxDecoration topRoundedLRBorder({Color? color, double? rounded}) {
     return BoxDecoration(
         borderRadius: BorderRadius.only(
-            topLeft:  Radius.circular(rounded ?? 60.r),
-            topRight: Radius.circular(rounded ?? 60.r)),
+            topLeft:  Radius.circular(rounded ?? 50.r),
+            topRight: Radius.circular(rounded ?? 50.r)),
             color: color ?? ColorsManager.white
     );
   }

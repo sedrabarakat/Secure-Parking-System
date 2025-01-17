@@ -96,6 +96,16 @@ class ValidatorManager {
     // Passwords match
     return null;
   }
+
+  String? validateCarNumber(String value) {
+    if (value.isEmpty) {
+      return 'Please enter your Car number';
+    }
+    if (!regExp.digitRegex.hasMatch(value)) {
+      return 'Please enter a valid 6-digit car number';
+    }
+    return null;
+  }
 }
 
 class RegularExpressions {

@@ -25,7 +25,7 @@ class CustomTextFormField extends StatefulWidget {
         this.readOnly = false,
         this.maxLine = 1,
         this.minLine = 1,
-        this.fillColor = ColorsManager.gray,
+        this.fillColor = ColorsManager.lightGray,
         this.textFieldHintColor = ColorsManager.gray,
         this.helperText,
         this.filled=false,
@@ -95,12 +95,14 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           focusedBorder:  widget.inputBorder?? StyleManager.defaultBorderFields(),
           filled: widget.filled,
           fillColor: widget.fillColor,
-          hintStyle: TextStyle(fontSize: 15.sp, color: widget.textFieldHintColor),
+          hintStyle: StyleManager.mediumPoppinsStyle(
+            fontSize: 15.sp, color: widget.textFieldHintColor!
+          ),
           prefixIcon: widget.prefixIconData == null
               ? null
               : Icon(
             widget.prefixIconData,
-            color: widget.readOnly ?ColorsManager.gray :ColorsManager.primary ,
+            color: widget.readOnly ?ColorsManager.lightGray :ColorsManager.primary ,
             // size:  AppSize.s24,
           ),
           suffixIcon:
