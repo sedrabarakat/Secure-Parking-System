@@ -12,9 +12,7 @@ class AESEncryptHelper{
     return instance;
   }
 
-  AESEncryptHelper._internal(){
-    initAesEncryptor();
-  }
+  AESEncryptHelper._internal();
 
   late final key ;
   late final iv;
@@ -22,8 +20,8 @@ class AESEncryptHelper{
   initAesEncryptor(){
     key=encryptor.Key.fromSecureRandom(32);
     iv=IV.fromSecureRandom(16);
-    HiveService.encryptionBox!.put('sessionKey', key);
-    HiveService.encryptionBox!.put('aesIV', iv);
+    HiveService.encryptionBox!.put('sessionKey', base64Encode(key.bytes));
+    HiveService.encryptionBox!.put('aesIV',      base64Encode( iv.bytes));
   }
 
 
@@ -37,6 +35,8 @@ class AESEncryptHelper{
 
     return base64Encode(encryptedData);
   }
+
+
 
   //{
   //       'key': base64Encode(key.bytes),
@@ -56,6 +56,16 @@ class AESEncryptHelper{
     return decryptedText;
   }
 
+}
+
+
+String extractPublicKey(String pem) {
+  final regex = RegExp(r'-----BEGIN [^-]+-----([\s\S]+?)-----END [^-]+-----');
+  final match = regex.firstMatch(pem);
+  if (match != null) {
+    return match.group(1)!.replaceAll('\n', '').replaceAll('\r', '');
+  }
+  throw Exception('Invalid PEM format');
 }
 
 /*import 'dart:convert';

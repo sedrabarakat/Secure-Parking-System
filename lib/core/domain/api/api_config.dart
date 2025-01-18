@@ -11,6 +11,9 @@ class ApiConfig {
   static const String getAvailableParking = '${baseUrl}available_parking';
 
   static const String handCheck = '${baseUrl}handCheck';
+  static const String paid = '${baseUrl}deposit';
+  static const String calculate = '${baseUrl}reservations/calculate';
+  static const String updateParkingSpot = '${baseUrl}reservations/update-expired';
 
 
 

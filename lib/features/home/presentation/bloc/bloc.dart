@@ -1,8 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:information_security/features/home/data/model/calc_model.dart';
 import 'package:information_security/features/home/data/model/park_model.dart';
+import 'package:information_security/features/home/data/model/reservation_model.dart';
 import 'package:information_security/features/home/domain/usecase/usecase.dart';
 import 'package:information_security/features/home/presentation/bloc/event.dart';
 import 'package:information_security/features/home/presentation/bloc/states.dart';
+
+import '../../../../core/helpers/encrypte_helper/rsa_encryptor.dart';
 
 class HomeBloc extends Bloc<HomeEvents,HomeStates>{
 
@@ -12,8 +16,13 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
     on<GetAvailableParkEvent>(getAvailablePark);
     on<ReserveParkEvent>(reservePark);
     on<HandCheckEvent>(handCheck);
+    on<CalcPaidEvent>(calcPaid);
+    on<UpdateReservationEvent>(updateParking);
+    on<PaidEvent>(reservationPaid);
 
     add(HandCheckEvent());
+
+
   }
 
   static HomeBloc get(context)=>BlocProvider.of(context);
@@ -35,6 +44,7 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
     );
   }
 
+  ReservationModel ? reservationModel;
   Future<void>reservePark(ReserveParkEvent event, Emitter<HomeStates>emit)
   async{
     emit(LoadingReserveParkState());
@@ -44,8 +54,9 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
             (result){
           result.fold((error){
             emit(ErrorReserveParkState(error));
-          }, (success){
-            emit(SuccessReserveParkState());
+          }, (model){
+            reservationModel=model;
+            emit(SuccessReserveParkState(event.parkNum));
           });
         }
     );
@@ -59,9 +70,57 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
           result.fold((error){
             emit(ErrorHandCheckState(error));
           }, (success){
+            RSAEncryptor().encryptText("sss");
             emit(SuccessHandCheckState());
           });
         }
     );
   }
+
+  CalcModel ? calcModel;
+  Future<void>calcPaid(CalcPaidEvent event, Emitter<HomeStates>emit)
+  async{
+    emit(LoadingCalcPaidState());
+    await homeUseCase.calculatePaid(spotNumber: event.spotNum).then(
+            (result){
+          result.fold((error){
+            emit(ErrorCalcPaidState(error));
+          }, (calculate){
+            calcModel=calcModel;
+           add(PaidEvent(calculate.amount.toString()));
+            emit(SuccessCalcPaidState());
+          });
+        }
+    );
+  }
+
+  Future<void>updateParking(UpdateReservationEvent event, Emitter<HomeStates>emit)
+  async{
+    emit(LoadingUpdateParkingState());
+    await homeUseCase.updateReservation().then(
+            (result){
+          result.fold((error){
+            emit(ErrorUpdateParkingState(error));
+          }, (message){
+            emit(SuccessUpdateParkingState());
+          });
+        }
+    );
+  }
+
+  Future<void>reservationPaid(PaidEvent event, Emitter<HomeStates>emit)
+  async{
+    emit(LoadingPaidState());
+    await homeUseCase.paidReservation(amount: event.amount).then(
+            (result){
+          result.fold((error){
+            emit(ErrorPaidState(error));
+          }, (message){
+            add(UpdateReservationEvent());
+            emit(SuccessPaidState());
+          });
+        }
+    );
+  }
+
 }

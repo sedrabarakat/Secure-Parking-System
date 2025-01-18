@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
                 appBar: AppBar(
                     toolbarHeight: 130.h,
                     backgroundColor: ColorsManager.primary,
-                    title: homeTitle()
+                    title: homeTitle(context)
                 ),
                 backgroundColor: ColorsManager.primary,
                 body: Column(

@@ -13,7 +13,11 @@ class ErrorGetAvailableParkState extends HomeStates{
 }
 
 class LoadingReserveParkState extends HomeStates{}
-class SuccessReserveParkState extends HomeStates{}
+class SuccessReserveParkState extends HomeStates{
+  String parkNum;
+
+  SuccessReserveParkState(this.parkNum);
+}
 class ErrorReserveParkState extends HomeStates{
   NetworkExceptions networkExceptions;
 
@@ -26,4 +30,25 @@ class ErrorHandCheckState extends HomeStates{
   NetworkExceptions networkExceptions;
 
   ErrorHandCheckState(this.networkExceptions);
+}
+
+class LoadingPaidState extends HomeStates{}
+class SuccessPaidState extends HomeStates{}
+class ErrorPaidState extends HomeStates{
+  NetworkExceptions networkExceptions;
+  ErrorPaidState(this.networkExceptions);
+}
+
+class LoadingCalcPaidState extends HomeStates{}
+class SuccessCalcPaidState extends HomeStates{}
+class ErrorCalcPaidState extends HomeStates{
+  NetworkExceptions networkExceptions;
+  ErrorCalcPaidState(this.networkExceptions);
+}
+
+class LoadingUpdateParkingState extends HomeStates{}
+class SuccessUpdateParkingState extends HomeStates{}
+class ErrorUpdateParkingState extends HomeStates{
+  NetworkExceptions networkExceptions;
+  ErrorUpdateParkingState(this.networkExceptions);
 }

@@ -5,7 +5,7 @@ import '../models/keyPairModel.dart';
 
 class HiveService{
   static Box? Auth_Box;
-  static Box? encryptionBox;
+  static Box<dynamic>? encryptionBox;
   static Box<RSAKeysPairModel>? RSABox;
 
 
