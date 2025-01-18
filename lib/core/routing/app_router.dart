@@ -12,7 +12,7 @@ class AppRouter {
 
   static final router = GoRouter(
       initialLocation:
-          (HiveService.Auth_Box!.get('token') != null) ? kHome : kLogin,
+         (HiveService.Auth_Box!.get('token') != null) ? kHome : kLogin,
       routes: [
         GoRoute(path: kHome, builder: (context, state) => const HomeScreen()),
         GoRoute(path: kSignUp, builder: (context, state) => SignUpScreen()),
