@@ -15,10 +15,15 @@ abstract class HomeRemoteDataSource{
   });
 
   Future<BaseModel> paidReservation({
-    required String key,
-    required String iv,
+    required String encryptedKey,
+    required String encryptedIv,
     required String encryptedText
   });
+  Future<Map<String,dynamic>> calculatePaid({
+    required spotNumber
+});
+
+  Future<BaseModel> updateReservation();
 }
 
 class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
@@ -60,10 +65,33 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
     return response['public_key'];
   }
 
+
+
   @override
-  Future<BaseModel> paidReservation({required String key, required String iv, required String encryptedText}) {
-    // TODO: implement paidReservation
-    throw UnimplementedError();
+  Future<Map<String,dynamic>> calculatePaid({required spotNumber})async{
+    final response=await apiServices.post(ApiConfig.calculate,
+    body: {
+      "spot_number":spotNumber
+    });
+    return response;
+  }
+
+  @override
+  Future<BaseModel> updateReservation()async{
+    final response=await apiServices.post(ApiConfig.updateParkingSpot,);
+    return BaseModel(msg: response['message'],data: null);
+  }
+
+  @override
+  Future<BaseModel> paidReservation({required String encryptedKey, required String encryptedIv, required String encryptedText})
+  async{
+    final response=await apiServices.post(ApiConfig.paid,
+    body: {
+      "key":encryptedKey,
+      "iv":encryptedIv,
+      "encryptedText":encryptedText
+    });
+    return BaseModel(data: response['data']);
   }
 
 

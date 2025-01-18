@@ -101,6 +101,9 @@ class ValidatorManager {
     if (value.isEmpty) {
       return 'Please enter your Car number';
     }
+    if (value.length > 6) {
+      return "Please enter 6-digit car number";
+    }
     if (!regExp.digitRegex.hasMatch(value)) {
       return 'Please enter a valid 6-digit car number';
     }

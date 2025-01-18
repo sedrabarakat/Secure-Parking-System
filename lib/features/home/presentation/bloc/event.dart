@@ -29,3 +29,28 @@ class HandCheckEvent extends  HomeEvents{
 
 }
 
+class PaidEvent extends   HomeEvents{
+ final String amount;
+  PaidEvent(this.amount);
+
+  @override
+  List<Object?> get props => [amount];
+
+}
+
+class CalcPaidEvent extends  HomeEvents{
+ final String spotNum;
+  CalcPaidEvent(this.spotNum);
+
+  @override
+  List<Object?> get props => [spotNum];
+
+}
+
+class UpdateReservationEvent extends  HomeEvents{
+
+  @override
+  List<Object?> get props => [];
+
+}
+
