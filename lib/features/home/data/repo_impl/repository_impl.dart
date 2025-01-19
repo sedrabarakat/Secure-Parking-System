@@ -1,12 +1,10 @@
 import 'dart:convert';
-
 import 'package:dartz/dartz.dart';
 import 'package:information_security/core/data/data_sources/local.dart';
 import 'package:information_security/core/data/models/base_model.dart';
 import 'package:information_security/core/helpers/encrypte_helper/aes_encreptor.dart';
 import 'package:information_security/core/helpers/encrypte_helper/rsa_encryptor.dart';
 import 'package:information_security/features/home/data/model/calc_model.dart';
-
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 import '../../domain/repo/repository.dart';
 import '../data_source/remote.dart';
@@ -33,13 +31,21 @@ class HomeRepositoryImpl extends HomeRepository{
   @override
   Future<Either<NetworkExceptions,ReservationModel>> parkReservation({
     required String encryptedParkNum,
-    required String encryptedTime
+    required String encryptedTime,
   })async{
     try{
-      print(AESEncryptHelper().key);
+      encryptedParkNum=AESEncryptHelper().encrypt(encryptedParkNum);
+      encryptedTime=AESEncryptHelper().encrypt(encryptedTime);
+      Map<String,dynamic> signatureData={
+        "slotNumber":encryptedParkNum,
+        "time":encryptedTime
+      };
+      print(jsonEncode(signatureData));
      BaseModel baseModel=await remoteDataSource.parkReservation(
-         encryptedParkNum: AESEncryptHelper().encrypt(encryptedParkNum),
-         encryptedTime:    AESEncryptHelper().encrypt(encryptedTime));
+         encryptedParkNum: encryptedParkNum,
+         encryptedTime:    encryptedTime,
+         signature:  RSAEncryptor().sign(jsonEncode(signatureData))
+     );
      ReservationModel reservationModel=ReservationModel.fromJson(baseModel.data);
      return right(reservationModel);
     }
@@ -51,7 +57,6 @@ class HomeRepositoryImpl extends HomeRepository{
   @override
   Future<Either<NetworkExceptions,String>> keysHandCheck()async{
     try{
-      print("${HiveService.RSABox!.get('myRSAPair')!.publicKey}");
       String publicKey=await remoteDataSource.keysHandCheck(
           publicKey: extractPublicKey(HiveService.RSABox!.get('myRSAPair')!.publicKey)
            );
@@ -92,9 +97,10 @@ class HomeRepositoryImpl extends HomeRepository{
   async{
     try{
       BaseModel baseModel=await remoteDataSource.paidReservation(
-          encryptedKey: await RSAEncryptor().encryptText(base64Encode(AESEncryptHelper().key.bytes)),
-          encryptedIv:  await RSAEncryptor().encryptText(base64Encode(AESEncryptHelper().iv.bytes)),
-          encryptedText: AESEncryptHelper().encrypt(amount));
+          encryptedKey:  await RSAEncryptor().encryptToBytes(AESEncryptHelper().base64Key),
+          encryptedIv:   await RSAEncryptor().encryptToBytes(AESEncryptHelper().base64IV),
+          encryptedText: AESEncryptHelper().encrypt(amount)
+      );
 
       return right('Payment Has been made');
     }
@@ -103,4 +109,27 @@ class HomeRepositoryImpl extends HomeRepository{
     }
   }
 
+  @override
+  Future<Either<NetworkExceptions, String>> addParkingSpot({required String spotNum})
+  async{
+    try{
+      BaseModel baseModel=await remoteDataSource.addParkingSpot(spotNum: spotNum);
+      return right(baseModel.msg);
+    }
+    catch(error){
+      return left(NetworkExceptions.getException(error));
+    }
+  }
+
+  @override
+  Future<Either<NetworkExceptions, String>> deleteParkingSpot({required String spotNum})
+  async{
+    try{
+      BaseModel baseModel=await remoteDataSource.deleteParkingSpot(spotNum: spotNum);
+      return right(baseModel.msg);
+    }
+    catch(error){
+      return left(NetworkExceptions.getException(error));
+    }
+  }
 }

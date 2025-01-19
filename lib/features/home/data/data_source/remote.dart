@@ -1,13 +1,15 @@
 import 'package:information_security/core/data/models/base_model.dart';
 import 'package:information_security/core/domain/api/api_config.dart';
 import 'package:information_security/core/domain/network/services/api_service.dart';
+import 'package:information_security/core/helpers/encrypte_helper/rsa_encryptor.dart';
 import 'package:information_security/features/home/data/model/park_model.dart';
 
 abstract class HomeRemoteDataSource{
   Future<List<ParkModel>>getAvailableParking();
   Future<BaseModel> parkReservation({
     required String encryptedParkNum,
-    required String encryptedTime
+    required String encryptedTime,
+    required String signature
   });
 
   Future<String> keysHandCheck({
@@ -24,6 +26,12 @@ abstract class HomeRemoteDataSource{
 });
 
   Future<BaseModel> updateReservation();
+
+  Future<BaseModel> deleteParkingSpot({
+    required String spotNum
+  });
+
+  Future<BaseModel> addParkingSpot({required String spotNum});
 }
 
 class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
@@ -42,7 +50,8 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
   @override
   Future<BaseModel> parkReservation({
     required String encryptedParkNum,
-    required String encryptedTime
+    required String encryptedTime,
+    required String signature
 }) async {
     final response = await apiServices.post(ApiConfig.reservations,
     body: {
@@ -50,7 +59,8 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
       [
         encryptedParkNum,
         encryptedTime
-      ]
+      ],
+      "signature": signature
     });
     return BaseModel(data: response['reservation'],msg: response['message']);
   }
@@ -92,6 +102,34 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
       "encryptedText":encryptedText
     });
     return BaseModel(data: response['data']);
+  }
+
+  @override
+  Future<BaseModel> addParkingSpot({
+    required String spotNum
+})
+  async{
+    final response=await apiServices.post(
+        ApiConfig.addParkingSpot,
+      body: {
+      "spot_number":spotNum,
+      "status": "available"
+      }
+        );
+    return BaseModel(data: response['parking_spot'],msg: response['message']);
+  }
+
+  @override
+  Future<BaseModel> deleteParkingSpot({
+    required String spotNum
+  }) async{
+    final response=await apiServices.delete(
+        ApiConfig.deleteParkingSpot,
+        body: {
+          "spot_number":spotNum,
+        }
+    );
+    return BaseModel(data: null,msg: response['message']);
   }
 
 

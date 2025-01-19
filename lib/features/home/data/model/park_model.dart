@@ -8,8 +8,9 @@ class ParkModel {
   @JsonKey(name: 'spot_number')
   String spotNumber;
   String status;
+  bool ? reserveByMe;
 
-  ParkModel(this.id, this.spotNumber, this.status);
+  ParkModel(this.id, this.spotNumber, this.status,this.reserveByMe);
 
   factory ParkModel.fromJson(Map<String, dynamic> json) =>
       _$ParkModelFromJson(json);

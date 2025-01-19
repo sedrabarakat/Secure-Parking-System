@@ -15,9 +15,12 @@ class HomeUseCase{
 
   Future<Either<NetworkExceptions,ReservationModel>> parkReservation({
     required String encryptedParkNum,
-    required String encryptedTime
+    required String encryptedTime,
   }){
-    return repository.parkReservation(encryptedParkNum: encryptedParkNum, encryptedTime: encryptedTime);
+    return repository.parkReservation(
+        encryptedParkNum: encryptedParkNum,
+        encryptedTime: encryptedTime,
+  );
   }
 
   Future<Either<NetworkExceptions,String>> keysHandCheck(){
@@ -39,4 +42,15 @@ class HomeUseCase{
   }){
     return repository.paidReservation(amount: amount);
   }
+
+  Future<Either<NetworkExceptions,String>> deleteParkingSpot({
+    required String spotNum
+  }){
+    return repository.deleteParkingSpot(spotNum: spotNum);
+  }
+
+  Future<Either<NetworkExceptions,String>> addParkingSpot({required String spotNum}){
+    return repository.addParkingSpot(spotNum: spotNum);
+  }
+
 }

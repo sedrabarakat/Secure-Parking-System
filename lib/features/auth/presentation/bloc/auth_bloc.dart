@@ -1,5 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:information_security/core/data/data_sources/local.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 import '../../../../core/helpers/encrypte_helper/aes_encreptor.dart';
 import '../../data/model/user_model.dart';
@@ -18,6 +20,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthStates> {
 
   static AuthBloc get(context) => BlocProvider.of(context);
 
+  UserModel ? userModel;
   Future<void> login(LoginEvent event, Emitter<AuthStates> emit) async {
     emit(LoadingLoginState());
     return await authUseCase
@@ -28,6 +31,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthStates> {
             NetworkExceptions.getErrorMessage(error)
         ));
       }, (user) {
+        userModel=user;
         emit(SuccessLoginState());
       });
     });
@@ -50,13 +54,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthStates> {
         emit(ErrorSignUpState(
           NetworkExceptions.getErrorMessage(error)
         ));
-      }, (message) {
+      }, (user) {
+        userModel=user;
         emit(SuccessSignUpState());
       });
     });
   }
 
-  UserModel ?userModel;
 
 
   Future<void> logout(LogoutEvent event,
@@ -66,7 +70,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthStates> {
       value.fold((error) {
         emit(ErrorLogoutState());
       }, (msg) {
+        userModel=null;
         print(msg);
+        Hive.deleteFromDisk();
         emit(SuccessLogoutState());
       });
     });

@@ -14,6 +14,8 @@ class ApiConfig {
   static const String paid = '${baseUrl}deposit';
   static const String calculate = '${baseUrl}reservations/calculate';
   static const String updateParkingSpot = '${baseUrl}reservations/update-expired';
+  static const String deleteParkingSpot = '${baseUrl}parking-spots-delete';
+  static const String addParkingSpot = '${baseUrl}parking-spots';
 
 
 

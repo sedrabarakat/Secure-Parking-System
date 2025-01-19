@@ -10,6 +10,7 @@ import 'package:information_security/core/widgets/custom_elevated_button.dart';
 import 'package:information_security/features/home/presentation/bloc/bloc.dart';
 import 'package:information_security/features/home/presentation/bloc/states.dart';
 import '../../../../core/utils/style_manager.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../data/model/park_model.dart';
 import '../bloc/event.dart';
 
@@ -41,11 +42,13 @@ Widget parkCell({required BuildContext context, required ParkModel park}) {
             )
           ],
         ),
-        SizedBox(
-          width: 100.w,
+        Expanded(
+          child: SizedBox(
+          
+          ),
         ),
         ConditionalBuilder(
-            condition: bloc.reservationModel!=null && bloc.reservationModel!.parkingSpotId==park.id ,
+            condition: park.reserveByMe!=null &&  park.reserveByMe==true,
             builder:(context)=> CustomElevatedButton(
               onPressed: (){
                 bloc.add(CalcPaidEvent(park.spotNumber));
@@ -70,7 +73,7 @@ Widget parkCell({required BuildContext context, required ParkModel park}) {
                       time.hour,
                       time.minute,
                     );
-                    HomeBloc.get(context).add(ReserveParkEvent(dateTime.toString(), park.spotNumber));
+                    HomeBloc.get(context).add(ReserveParkEvent(park.id,dateTime.toString(), park.spotNumber));
                   }
                 });
               },
@@ -78,8 +81,12 @@ Widget parkCell({required BuildContext context, required ParkModel park}) {
               borderRadius: 10,
               padding: EdgeInsets.symmetric(horizontal: 10.w),
               minimumSize: Size(40.w, 40.h),
-            ))
-
+            )),
+        SizedBox(width: 10.w,),
+        if(AuthBloc.get(context).userModel!=null && AuthBloc.get(context).userModel!.typeUser=="employee")
+          IconButton(onPressed: (){
+            HomeBloc.get(context).add(DeleteParkingSpotEvent(park.spotNumber));
+          }, icon: Icon(CupertinoIcons.delete,color: ColorsManager.gray,))
       ],
     ),
   );
