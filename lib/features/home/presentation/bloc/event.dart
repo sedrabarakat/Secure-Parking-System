@@ -1,14 +1,16 @@
 import 'package:equatable/equatable.dart';
+import 'package:information_security/features/home/data/model/park_model.dart';
 
 abstract class HomeEvents extends Equatable{}
 
 class ReserveParkEvent extends HomeEvents{
 
+  final int id;
   final String time;
   final String parkNum;
 
 
-  ReserveParkEvent(this.time, this.parkNum);
+  ReserveParkEvent(this.id,this.time, this.parkNum);
 
 
   @override
@@ -51,6 +53,24 @@ class UpdateReservationEvent extends  HomeEvents{
 
   @override
   List<Object?> get props => [];
+
+}
+
+class AddParkingSpotEvent extends  HomeEvents{
+  final String spotNum;
+  AddParkingSpotEvent(this.spotNum);
+
+  @override
+  List<Object?> get props => [spotNum];
+
+}
+
+class DeleteParkingSpotEvent extends  HomeEvents{
+  final String spotNum;
+  DeleteParkingSpotEvent(this.spotNum);
+
+  @override
+  List<Object?> get props => [spotNum];
 
 }
 

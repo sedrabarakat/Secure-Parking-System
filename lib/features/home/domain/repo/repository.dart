@@ -11,7 +11,7 @@ abstract class HomeRepository{
 
   Future<Either<NetworkExceptions,ReservationModel>> parkReservation({
     required String encryptedParkNum,
-    required String encryptedTime
+    required String encryptedTime,
   });
 
   Future<Either<NetworkExceptions,String>> paidReservation({
@@ -25,4 +25,10 @@ abstract class HomeRepository{
   });
 
   Future<Either<NetworkExceptions,String>> updateReservation();
+
+  Future<Either<NetworkExceptions,String>> deleteParkingSpot({
+    required String spotNum
+  });
+
+  Future<Either<NetworkExceptions,String>> addParkingSpot({required String spotNum});
 }

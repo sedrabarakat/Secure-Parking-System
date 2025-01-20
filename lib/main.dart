@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:encrypt/encrypt.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/adapters.dart';
@@ -26,6 +27,9 @@ void main() async{
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
+ /* print('kkkkkkkkkkkkkkkkkkkkk');
+  print(RSAEncryptor().sign("hi"));*/
 
 
   runApp(const MyApp());

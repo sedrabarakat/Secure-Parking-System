@@ -6,10 +6,12 @@ import 'package:information_security/core/locator/locator.dart';
 import 'package:information_security/core/theme/colors.dart';
 import 'package:information_security/core/utils/style_manager.dart';
 import 'package:information_security/core/widgets/custom_container.dart';
+import 'package:information_security/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:information_security/features/home/domain/usecase/usecase.dart';
 import 'package:information_security/features/home/presentation/bloc/event.dart';
 import '../bloc/bloc.dart';
 import '../bloc/states.dart';
+import '../widget/dialoug.dart';
 import '../widget/park_cell.dart';
 import '../widget/title_home.dart';
 
@@ -38,9 +40,18 @@ class HomeScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              "Find Your Parking Space",
-                              style: StyleManager.boldPoppinsStyle(color: ColorsManager.primary),),
+                            Row(
+                              children: [
+                                Text(
+                                  "Find Your Parking Space",
+                                  style: StyleManager.boldPoppinsStyle(color: ColorsManager.primary),),
+                                Expanded(child: SizedBox()),
+                                if(AuthBloc.get(context).userModel!=null && AuthBloc.get(context).userModel!.typeUser=="employee")
+                                  IconButton(onPressed: (){
+                                    showAddDialog(context);
+                                  }, icon: Icon(CupertinoIcons.add_circled,color: ColorsManager.primary,))
+                              ],
+                            ),
                             SizedBox(height: 20.h,),
                             Expanded(
                                 child: ListView.separated(

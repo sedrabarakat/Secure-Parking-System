@@ -12,11 +12,11 @@ class ToastHelper{
      required String msg
 }){
     return  BotToast.showNotification(
-      backgroundColor: ColorsManager.primary,
+      backgroundColor: ColorsManager.white,
       margin: EdgeInsets.symmetric(horizontal: 20.h),
       title: (_) => Text("$msg",
         style: StyleManager.mediumPoppinsStyle(
-            color: CupertinoColors.white
+            color: ColorsManager.primary
         ),),
     );
   }

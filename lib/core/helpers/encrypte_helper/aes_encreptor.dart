@@ -17,6 +17,10 @@ class AESEncryptHelper{
   late final key ;
   late final iv;
 
+  get base64Key=>base64Encode(key.bytes);
+
+  get base64IV=>base64Encode(iv.bytes);
+
   initAesEncryptor(){
     key=encryptor.Key.fromSecureRandom(32);
     iv=IV.fromSecureRandom(16);
@@ -59,14 +63,7 @@ class AESEncryptHelper{
 }
 
 
-String extractPublicKey(String pem) {
-  final regex = RegExp(r'-----BEGIN [^-]+-----([\s\S]+?)-----END [^-]+-----');
-  final match = regex.firstMatch(pem);
-  if (match != null) {
-    return match.group(1)!.replaceAll('\n', '').replaceAll('\r', '');
-  }
-  throw Exception('Invalid PEM format');
-}
+
 
 /*import 'dart:convert';
 import 'dart:math';

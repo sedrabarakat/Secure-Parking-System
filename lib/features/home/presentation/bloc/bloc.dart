@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:information_security/features/home/data/model/calc_model.dart';
 import 'package:information_security/features/home/data/model/park_model.dart';
-import 'package:information_security/features/home/data/model/reservation_model.dart';
 import 'package:information_security/features/home/domain/usecase/usecase.dart';
 import 'package:information_security/features/home/presentation/bloc/event.dart';
 import 'package:information_security/features/home/presentation/bloc/states.dart';
@@ -18,6 +17,9 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
     on<CalcPaidEvent>(calcPaid);
     on<UpdateReservationEvent>(updateParking);
     on<PaidEvent>(reservationPaid);
+    on<AddParkingSpotEvent>(addParkingSpot);
+    on<DeleteParkingSpotEvent>(deleteParkingSpot);
+
 
     add(HandCheckEvent());
 
@@ -28,6 +30,8 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
 
 
   List<ParkModel>parkList=[];
+  List<ParkModel>parkByMeList=[];
+
   Future<void>getAvailablePark(GetAvailableParkEvent event, Emitter<HomeStates>emit)
   async{
     emit(LoadingGetAvailableParkState());
@@ -37,13 +41,14 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
             emit(ErrorGetAvailableParkState(error));
           }, (list){
             parkList=list;
+            parkList=list+parkByMeList;
             emit(SuccessGetAvailableParkState());
           });
         }
     );
   }
 
-  ReservationModel ? reservationModel;
+
   Future<void>reservePark(ReserveParkEvent event, Emitter<HomeStates>emit)
   async{
     emit(LoadingReserveParkState());
@@ -54,7 +59,8 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
           result.fold((error){
             emit(ErrorReserveParkState(error));
           }, (model){
-            reservationModel=model;
+            parkByMeList.add(ParkModel(event.id, event.parkNum,"Not Available",true));
+            add(GetAvailableParkEvent());
             emit(SuccessReserveParkState(event.parkNum));
           });
         }
@@ -86,7 +92,7 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
             emit(ErrorCalcPaidState(error));
           }, (calculate){
             calcModel=calcModel;
-           add(PaidEvent(calculate.amount.toString()));
+            add(PaidEvent(calculate.amount.toString()));
             emit(SuccessCalcPaidState());
           });
         }
@@ -117,6 +123,36 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
           }, (message){
             add(UpdateReservationEvent());
             emit(SuccessPaidState());
+          });
+        }
+    );
+  }
+
+  Future<void>addParkingSpot(AddParkingSpotEvent event, Emitter<HomeStates>emit)
+  async{
+    emit(LoadingAddParkingState());
+    await homeUseCase.addParkingSpot(spotNum: event.spotNum).then(
+            (result){
+          result.fold((error){
+            emit(ErrorAddParkingState(error));
+          }, (message){
+            add(GetAvailableParkEvent());
+            emit(SuccessAddParkingState(message));
+          });
+        }
+    );
+  }
+
+  Future<void>deleteParkingSpot(DeleteParkingSpotEvent event, Emitter<HomeStates>emit)
+  async{
+    emit(LoadingDeleteParkingState());
+    await homeUseCase.deleteParkingSpot(spotNum: event.spotNum).then(
+            (result){
+          result.fold((error){
+            emit(ErrorDeleteParkingState(error));
+          }, (message){
+            add(GetAvailableParkEvent());
+            emit(SuccessDeleteParkingState(message));
           });
         }
     );

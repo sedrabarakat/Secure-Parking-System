@@ -52,3 +52,27 @@ class ErrorUpdateParkingState extends HomeStates{
   NetworkExceptions networkExceptions;
   ErrorUpdateParkingState(this.networkExceptions);
 }
+
+
+class LoadingAddParkingState extends HomeStates{}
+class SuccessAddParkingState extends HomeStates{
+  String message;
+
+  SuccessAddParkingState(this.message);
+}
+class ErrorAddParkingState extends HomeStates{
+  NetworkExceptions networkExceptions;
+  ErrorAddParkingState(this.networkExceptions);
+}
+
+
+class LoadingDeleteParkingState extends HomeStates{}
+class SuccessDeleteParkingState extends HomeStates{
+  String message;
+
+  SuccessDeleteParkingState(this.message);
+}
+class ErrorDeleteParkingState extends HomeStates{
+  NetworkExceptions networkExceptions;
+  ErrorDeleteParkingState(this.networkExceptions);
+}
