@@ -8,6 +8,12 @@ abstract class ApiServices {
     Map<String, dynamic>? body,
   });
 
+  Future<dynamic> getCrt(
+      String path, {
+        Map<String, dynamic>? queryParams,
+        Map<String, dynamic>? body,
+      });
+
   Future post(
     String path, {
     Map<String, dynamic>? queryParams,

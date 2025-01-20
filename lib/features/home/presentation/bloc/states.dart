@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:information_security/core/domain/error_handler/network_exceptions.dart';
 
 abstract class HomeStates{}
@@ -75,4 +77,27 @@ class SuccessDeleteParkingState extends HomeStates{
 class ErrorDeleteParkingState extends HomeStates{
   NetworkExceptions networkExceptions;
   ErrorDeleteParkingState(this.networkExceptions);
+}
+
+
+class LoadingCertificateState extends HomeStates{}
+class SuccessCertificateState extends HomeStates{
+ final String message;
+
+  SuccessCertificateState(this.message);
+}
+class ErrorCertificateState extends HomeStates{
+  NetworkExceptions networkExceptions;
+  ErrorCertificateState(this.networkExceptions);
+}
+
+
+class LoadingDownloadCertificateState extends HomeStates{}
+class SuccessDownloadCertificateState extends HomeStates{
+  final String certificate;
+  SuccessDownloadCertificateState(this.certificate);
+}
+class ErrorDownloadCertificateState extends HomeStates{
+  NetworkExceptions networkExceptions;
+  ErrorDownloadCertificateState(this.networkExceptions);
 }

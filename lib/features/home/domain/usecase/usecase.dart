@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 import '../../data/model/calc_model.dart';
@@ -51,6 +53,12 @@ class HomeUseCase{
 
   Future<Either<NetworkExceptions,String>> addParkingSpot({required String spotNum}){
     return repository.addParkingSpot(spotNum: spotNum);
+  }
+  Future<Either<NetworkExceptions,String>> sendCertificate({required String name}){
+    return repository.sendCertificate(name: name);
+  }
+  Future<Either<NetworkExceptions,String>> downloadCertificate(){
+    return repository.downloadCertificate();
   }
 
 }

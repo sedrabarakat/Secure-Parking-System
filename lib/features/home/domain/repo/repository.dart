@@ -1,8 +1,8 @@
+import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:information_security/core/domain/error_handler/network_exceptions.dart';
 import 'package:information_security/features/home/data/model/calc_model.dart';
 import 'package:information_security/features/home/data/model/reservation_model.dart';
-import '../../../../core/data/models/base_model.dart';
 import '../../data/model/park_model.dart';
 
 abstract class HomeRepository{
@@ -31,4 +31,8 @@ abstract class HomeRepository{
   });
 
   Future<Either<NetworkExceptions,String>> addParkingSpot({required String spotNum});
+
+  Future<Either<NetworkExceptions,String>> sendCertificate({required String name});
+  Future<Either<NetworkExceptions,String>> downloadCertificate();
+
 }

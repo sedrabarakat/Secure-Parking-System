@@ -1,11 +1,16 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:information_security/core/data/data_sources/local.dart';
 import 'package:information_security/core/data/models/base_model.dart';
 import 'package:information_security/core/helpers/encrypte_helper/aes_encreptor.dart';
 import 'package:information_security/core/helpers/encrypte_helper/rsa_encryptor.dart';
 import 'package:information_security/features/home/data/model/calc_model.dart';
+import '../../../../core/domain/api/api_config.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
+import '../../../../core/domain/network/services/api_service.dart';
+import '../../../../core/domain/network/services/api_services_impl.dart';
 import '../../domain/repo/repository.dart';
 import '../data_source/remote.dart';
 import '../model/park_model.dart';
@@ -132,4 +137,49 @@ class HomeRepositoryImpl extends HomeRepository{
       return left(NetworkExceptions.getException(error));
     }
   }
+
+
+
+  @override
+  Future<Either<NetworkExceptions, String>> sendCertificate({required String name}) async {
+    try{
+      BaseModel baseModel=await remoteDataSource.sendCertificate(common_name: name);
+      print(baseModel.msg);
+      return right(baseModel.msg);
+    }
+    catch(error){
+      return left(NetworkExceptions.getException(error));
+    }
+  }
+
+  @override
+  Future<Either<NetworkExceptions, String>> downloadCertificate() async {
+    try{
+      BaseModel baseModel=await remoteDataSource.downloadCertificate();
+      print("hi");
+      String certificate=baseModel.data.toString();
+     // saveToFile(baseModel.data);
+      HiveService.certificateBox!.put('certificate', certificate);
+      print("done");
+      return right(certificate);
+    }
+    catch(error){
+      return left(NetworkExceptions.getException(error));
+    }
+  }
 }
+//
+// Future<void> saveToFile(String certificate) async {
+//   try {
+//     print("hello");
+//     final tempDir = Directory.systemTemp;
+//     final file = File('${tempDir.path}/certificate.txt');
+//     await file.writeAsString(certificate);
+//     HiveService.certificateBox!.put('certificate', file);
+//
+//     print("File saved at: ${file.path}");
+//   } catch (e) {
+//     print("Error saving file: $e");
+//   }
+// }
+

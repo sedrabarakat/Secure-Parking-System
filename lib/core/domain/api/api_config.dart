@@ -1,6 +1,6 @@
 class ApiConfig {
 
-  static const String baseUrl = 'http://127.0.0.1:8000/api/';
+  static const String baseUrl = 'http://192.168.1.6:8000/api/';
 
   static const String login = '${baseUrl}login';
   static const String signup = '${baseUrl}signup';
@@ -17,6 +17,9 @@ class ApiConfig {
   static const String deleteParkingSpot = '${baseUrl}parking-spots-delete';
   static const String addParkingSpot = '${baseUrl}parking-spots';
 
-
+  //certificate
+  static const String sendCertificate='${baseUrl}generate-csr';
+  static const String downloadCertificate='${baseUrl}download-certificate-file';
+  static const String test='${baseUrl}test';
 
 }

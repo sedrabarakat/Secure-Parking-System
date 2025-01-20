@@ -22,7 +22,9 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (BuildContext context) => HomeBloc(getIt<HomeUseCase>())
-      ..add(GetAvailableParkEvent()),
+      ..add(GetAvailableParkEvent())
+      .. add(SendCertificateEvent(AuthBloc.get(context).userModel!.firstName)),
+
       child: BlocConsumer<HomeBloc, HomeStates>(
           listener: (context, state) {},
           builder: (context, state) {
