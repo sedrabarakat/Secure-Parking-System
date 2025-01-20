@@ -10,8 +10,8 @@ abstract class HomeRepository{
   Future<Either<NetworkExceptions,List<ParkModel>>>getAvailableParking();
 
   Future<Either<NetworkExceptions,ReservationModel>> parkReservation({
-    required String encryptedParkNum,
-    required String encryptedTime,
+    required String parkNum,
+    required String time,
   });
 
   Future<Either<NetworkExceptions,String>> paidReservation({

@@ -35,21 +35,17 @@ class HomeRepositoryImpl extends HomeRepository{
 
   @override
   Future<Either<NetworkExceptions,ReservationModel>> parkReservation({
-    required String encryptedParkNum,
-    required String encryptedTime,
+    required String parkNum,
+    required String time,
   })async{
     try{
-      encryptedParkNum=AESEncryptHelper().encrypt(encryptedParkNum);
-      encryptedTime=AESEncryptHelper().encrypt(encryptedTime);
-      Map<String,dynamic> signatureData={
-        "slotNumber":encryptedParkNum,
-        "time":encryptedTime
-      };
-      print(jsonEncode(signatureData));
-     BaseModel baseModel=await remoteDataSource.parkReservation(
+     final encryptedParkNum=AESEncryptHelper().encrypt(parkNum);
+     final encryptedTime=AESEncryptHelper().encrypt(time);
+     print(RSAEncryptor().remoteKeyPair);
+     BaseModel baseModel= await remoteDataSource.parkReservation(
          encryptedParkNum: encryptedParkNum,
          encryptedTime:    encryptedTime,
-         signature:  RSAEncryptor().sign(jsonEncode(signatureData))
+         signature:  RSAEncryptor().sign(RSAEncryptor().encryptWithRSA('s'))
      );
      ReservationModel reservationModel=ReservationModel.fromJson(baseModel.data);
      return right(reservationModel);
@@ -63,7 +59,7 @@ class HomeRepositoryImpl extends HomeRepository{
   Future<Either<NetworkExceptions,String>> keysHandCheck()async{
     try{
       String publicKey=await remoteDataSource.keysHandCheck(
-          publicKey: extractPublicKey(HiveService.RSABox!.get('myRSAPair')!.publicKey)
+          publicKey: HiveService.RSABox!.get('myRSAPair')!.publicKey
            );
        RSAEncryptor().setRemoteKeyPair(publicKey: publicKey);
        return right("Success Get Public Key");
@@ -102,8 +98,8 @@ class HomeRepositoryImpl extends HomeRepository{
   async{
     try{
       BaseModel baseModel=await remoteDataSource.paidReservation(
-          encryptedKey:  await RSAEncryptor().encryptToBytes(AESEncryptHelper().base64Key),
-          encryptedIv:   await RSAEncryptor().encryptToBytes(AESEncryptHelper().base64IV),
+          encryptedKey:   await RSAEncryptor().encryptWithRSA(AESEncryptHelper().base64Key),
+          encryptedIv:    await RSAEncryptor().encryptWithRSA(AESEncryptHelper().base64IV),
           encryptedText: AESEncryptHelper().encrypt(amount)
       );
 

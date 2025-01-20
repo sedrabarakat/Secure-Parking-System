@@ -32,20 +32,21 @@ class HandCheckEvent extends  HomeEvents{
 }
 
 class PaidEvent extends   HomeEvents{
+  ParkModel parkModel;
  final String amount;
-  PaidEvent(this.amount);
+  PaidEvent(this.parkModel,this.amount);
 
   @override
-  List<Object?> get props => [amount];
+  List<Object?> get props => [parkModel,amount];
 
 }
 
 class CalcPaidEvent extends  HomeEvents{
- final String spotNum;
-  CalcPaidEvent(this.spotNum);
+ final ParkModel parkModel;
+  CalcPaidEvent(this.parkModel);
 
   @override
-  List<Object?> get props => [spotNum];
+  List<Object?> get props => [parkModel];
 
 }
 
