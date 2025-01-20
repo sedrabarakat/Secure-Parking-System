@@ -51,7 +51,7 @@ Widget parkCell({required BuildContext context, required ParkModel park}) {
             condition: park.reserveByMe!=null &&  park.reserveByMe==true,
             builder:(context)=> CustomElevatedButton(
               onPressed: (){
-                bloc.add(CalcPaidEvent(park.spotNumber));
+                bloc.add(CalcPaidEvent(park));
               },
               label: "Paid",
               borderRadius: 10,

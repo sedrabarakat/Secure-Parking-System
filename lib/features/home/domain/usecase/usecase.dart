@@ -18,8 +18,8 @@ class HomeUseCase{
     required String encryptedTime,
   }){
     return repository.parkReservation(
-        encryptedParkNum: encryptedParkNum,
-        encryptedTime: encryptedTime,
+        parkNum: encryptedParkNum,
+        time: encryptedTime,
   );
   }
 

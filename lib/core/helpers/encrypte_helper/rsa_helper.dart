@@ -58,3 +58,51 @@ class RSAKeysPair{
   RSAKeysPair({required this.publicKey,required this.privateKey});
 }*/
 
+import 'package:encrypt/encrypt.dart';
+import 'package:pointycastle/pointycastle.dart';
+import 'package:pointycastle/asymmetric/rsa.dart';
+import 'package:pointycastle/asymmetric/api.dart';
+import 'dart:convert';
+import 'dart:typed_data';
+
+/*
+String encryptWithRSA(String plaintext, String publicKeyPem) {
+  final parser = RSAKeyParser();
+  final publicKey = parser.parse(publicKeyPem) as RSAPublicKey;
+
+  final encryptor = OAEPEncoding(RSAEngine())
+    ..init(true, PublicKeyParameter<RSAPublicKey>(publicKey));
+
+  final input = Uint8List.fromList(utf8.encode(plaintext));
+  final output = encryptor.process(input);
+
+  return base64.encode(output);
+}*/
+
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:pointycastle/export.dart';
+
+/*
+String encryptWithRSA(String plaintext, String publicKeyPem) {
+  // تحويل مفتاح RSA العام إلى كائن
+  final parser = RSAKeyParser();
+  final RSAPublicKey publicKey = parser.parse(publicKeyPem) as RSAPublicKey;
+
+  // إعداد التشفير باستخدام RSA مع PKCS1
+  final rsaEngine = RSAEngine()
+    ..init(
+      true, // true لتشفير النص
+      PublicKeyParameter<RSAPublicKey>(publicKey),
+    );
+
+  // تحويل النص إلى بايتات
+  final input = Uint8List.fromList(utf8.encode(plaintext));
+  final encrypted = rsaEngine.process(input);
+
+  // تحويل النص المشفر إلى Base64
+  return base64.encode(encrypted);
+}
+*/
+
+

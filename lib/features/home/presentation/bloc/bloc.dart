@@ -75,7 +75,6 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
           result.fold((error){
             emit(ErrorHandCheckState(error));
           }, (success){
-            RSAEncryptor().encryptText("sss");
             emit(SuccessHandCheckState());
           });
         }
@@ -86,13 +85,13 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
   Future<void>calcPaid(CalcPaidEvent event, Emitter<HomeStates>emit)
   async{
     emit(LoadingCalcPaidState());
-    await homeUseCase.calculatePaid(spotNumber: event.spotNum).then(
+    await homeUseCase.calculatePaid(spotNumber: event.parkModel.spotNumber).then(
             (result){
           result.fold((error){
             emit(ErrorCalcPaidState(error));
           }, (calculate){
             calcModel=calcModel;
-            add(PaidEvent(calculate.amount.toString()));
+            add(PaidEvent(event.parkModel,calculate.amount.toString()));
             emit(SuccessCalcPaidState());
           });
         }
@@ -107,6 +106,7 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
           result.fold((error){
             emit(ErrorUpdateParkingState(error));
           }, (message){
+            add(GetAvailableParkEvent());
             emit(SuccessUpdateParkingState());
           });
         }
@@ -121,6 +121,7 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
           result.fold((error){
             emit(ErrorPaidState(error));
           }, (message){
+            parkByMeList.remove(event.parkModel);
             add(UpdateReservationEvent());
             emit(SuccessPaidState());
           });
