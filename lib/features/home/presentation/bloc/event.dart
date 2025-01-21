@@ -75,3 +75,16 @@ class DeleteParkingSpotEvent extends  HomeEvents{
 
 }
 
+class SendCertificateEvent extends HomeEvents{
+  final String name;
+  SendCertificateEvent(this.name);
+
+  @override
+  List<Object?> get props => [];
+}
+
+
+class DownloadCertificateEvent extends HomeEvents{
+  @override
+  List<Object?> get props => [];
+}

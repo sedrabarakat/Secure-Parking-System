@@ -17,6 +17,9 @@ class ApiConfig {
   static const String deleteParkingSpot = '${baseUrl}parking-spots-delete';
   static const String addParkingSpot = '${baseUrl}parking-spots';
 
-
+  //certificate
+  static const String sendCertificate='${baseUrl}generate-csr';
+  static const String downloadCertificate='${baseUrl}download-certificate-file';
+  static const String test='${baseUrl}test';
 
 }

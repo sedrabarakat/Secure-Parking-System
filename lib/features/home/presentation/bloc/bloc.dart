@@ -1,9 +1,14 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:information_security/features/home/data/data_source/remote.dart';
 import 'package:information_security/features/home/data/model/calc_model.dart';
 import 'package:information_security/features/home/data/model/park_model.dart';
 import 'package:information_security/features/home/domain/usecase/usecase.dart';
 import 'package:information_security/features/home/presentation/bloc/event.dart';
 import 'package:information_security/features/home/presentation/bloc/states.dart';
+import '../../../../core/data/data_sources/local.dart';
+import '../../../../core/data/models/base_model.dart';
+import '../../../../core/domain/network/services/api_services_impl.dart';
 import '../../../../core/helpers/encrypte_helper/rsa_encryptor.dart';
 
 class HomeBloc extends Bloc<HomeEvents,HomeStates>{
@@ -19,10 +24,11 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
     on<PaidEvent>(reservationPaid);
     on<AddParkingSpotEvent>(addParkingSpot);
     on<DeleteParkingSpotEvent>(deleteParkingSpot);
+    on<SendCertificateEvent>(sendCertificate);
+    on<DownloadCertificateEvent>(downloadCertificate);
 
 
     add(HandCheckEvent());
-
 
   }
 
@@ -160,4 +166,38 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
     );
   }
 
+
+  Future<void>sendCertificate(SendCertificateEvent event, Emitter<HomeStates>emit)
+  async{
+    emit(LoadingCertificateState());
+    await homeUseCase.sendCertificate(name: event.name).then(
+            (result){
+          result.fold((error){
+            emit(ErrorCertificateState(error));
+          }, (message){
+            add(DownloadCertificateEvent());
+            emit(SuccessCertificateState(message));
+          });
+        }
+    );
+  }
+
+  Future<void>downloadCertificate(DownloadCertificateEvent event, Emitter<HomeStates>emit)
+  async{
+    emit(LoadingDownloadCertificateState());
+    await homeUseCase.downloadCertificate().then(
+            (result){
+          result.fold((error){
+            emit(ErrorDownloadCertificateState(error));
+          }, (certificate){
+            emit(SuccessDownloadCertificateState(certificate));
+
+          });
+        }
+    );
+
+  }
 }
+
+
+

@@ -1,7 +1,8 @@
+import 'dart:convert';
+
 import 'package:information_security/core/data/models/base_model.dart';
 import 'package:information_security/core/domain/api/api_config.dart';
 import 'package:information_security/core/domain/network/services/api_service.dart';
-import 'package:information_security/core/helpers/encrypte_helper/rsa_encryptor.dart';
 import 'package:information_security/features/home/data/model/park_model.dart';
 
 abstract class HomeRemoteDataSource{
@@ -32,6 +33,12 @@ abstract class HomeRemoteDataSource{
   });
 
   Future<BaseModel> addParkingSpot({required String spotNum});
+
+  Future<BaseModel> sendCertificate({required String common_name});
+  
+  Future<BaseModel> downloadCertificate();
+  
+  Future<BaseModel> test(String certificate);
 }
 
 class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
@@ -131,6 +138,36 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
     );
     return BaseModel(data: null,msg: response['message']);
   }
+
+////////
+  @override
+  Future<BaseModel> downloadCertificate() async {
+    final response = await apiServices.getCrt(ApiConfig.downloadCertificate);
+     return BaseModel(data:response);
+  }
+
+
+  @override
+  Future<BaseModel> sendCertificate({required String common_name}) async {
+    final response=await apiServices.post(ApiConfig.sendCertificate,body:
+    {
+      "email":"joudi@gmail.com",
+      "common_name":common_name
+    }
+    );
+    return BaseModel(msg: response['message'],data: response['certificate_download_url']);
+  }
+
+  @override
+  Future<BaseModel> test(String certificate) async {
+    final response=await apiServices.post(ApiConfig.test,body:
+    {
+      "crt":certificate
+    }
+    );
+    return BaseModel(msg: response['message'],data: null);
+  }
+
 
 
 

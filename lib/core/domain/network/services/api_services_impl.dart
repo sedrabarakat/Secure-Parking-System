@@ -115,5 +115,28 @@ class ApiServicesImp implements ApiServices {
         : jsonDecode(response.data.toString());
     return responseAsJson;
   }
+
+  @override
+  Future getCrt(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body}) async {
+    try {
+      final response =
+          await _dio.get(path, queryParameters: queryParams, data: body);
+
+      if (response.statusCode != 200) {
+        if (response.statusCode == 201) {
+          return _handleResponseAsJson(response);
+        } else {
+          throw NetworkExceptions.handleResponse(response);
+        }
+      }
+      if (response.headers.value('content-type')?.contains('text/plain') == true) {
+        return response.data;
+      }
+      return _handleResponseAsJson(response);
+    } catch (e) {
+      print('GET error Connection Exception => $e');
+      throw NetworkExceptions.getException(e);
+    }
+  }
 }
 
