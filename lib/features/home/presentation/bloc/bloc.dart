@@ -58,6 +58,7 @@ class HomeBloc extends Bloc<HomeEvents,HomeStates>{
             (result){
           result.fold((error){
             emit(ErrorReserveParkState(error));
+            print(error);
           }, (model){
             parkByMeList.add(ParkModel(event.id, event.parkNum,"Not Available",true));
             add(GetAvailableParkEvent());

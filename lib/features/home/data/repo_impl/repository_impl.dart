@@ -4,6 +4,7 @@ import 'package:information_security/core/data/data_sources/local.dart';
 import 'package:information_security/core/data/models/base_model.dart';
 import 'package:information_security/core/helpers/encrypte_helper/aes_encreptor.dart';
 import 'package:information_security/core/helpers/encrypte_helper/rsa_encryptor.dart';
+import 'package:information_security/core/helpers/encrypte_helper/rsa_helper.dart';
 import 'package:information_security/features/home/data/model/calc_model.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 import '../../domain/repo/repository.dart';
@@ -40,12 +41,13 @@ class HomeRepositoryImpl extends HomeRepository{
      BaseModel baseModel= await remoteDataSource.parkReservation(
          encryptedParkNum: encryptedParkNum,
          encryptedTime:    encryptedTime,
-         signature:  RSAEncryptor().sign(RSAEncryptor().encryptWithRSA('s'))
+         signature:  RSAEncryptor().sign(RSAEncryptor().encryptWithRSA(sign))
      );
      ReservationModel reservationModel=ReservationModel.fromJson(baseModel.data);
      return right(reservationModel);
     }
     catch(error){
+      print(error);
       return left(NetworkExceptions.getException(error));
     }
   }
@@ -95,12 +97,13 @@ class HomeRepositoryImpl extends HomeRepository{
       BaseModel baseModel=await remoteDataSource.paidReservation(
           encryptedKey:   await RSAEncryptor().encryptWithRSA(AESEncryptHelper().base64Key),
           encryptedIv:    await RSAEncryptor().encryptWithRSA(AESEncryptHelper().base64IV),
-          encryptedText: AESEncryptHelper().encrypt(amount)
+          encryptedText:  AESEncryptHelper().encrypt(amount)
       );
 
       return right('Payment Has been made');
     }
     catch(error){
+      print(error);
       return left(NetworkExceptions.getException(error));
     }
   }
