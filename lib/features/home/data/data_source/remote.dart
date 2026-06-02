@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:information_security/core/data/data_sources/local.dart';
 import 'package:information_security/core/data/models/base_model.dart';
 import 'package:information_security/core/domain/api/api_config.dart';
 import 'package:information_security/core/domain/network/services/api_service.dart';
@@ -67,11 +68,12 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
         encryptedParkNum,
         encryptedTime
       ],
-      "signature": signature
+      "signature": signature,
+      "crt":HiveService.certificateBox!.get("certificate")
     });
     return BaseModel(data: response['reservation'],msg: response['message']);
   }
-
+//////////////////////////////////////////////
   @override
   Future<String> keysHandCheck({required String publicKey})async{
     final response = await apiServices.post(ApiConfig.handCheck,
@@ -106,7 +108,8 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
     body: {
       "key":encryptedKey,
       "iv":encryptedIv,
-      "encryptedText":encryptedText
+      "encryptedText":encryptedText,
+      "crt":HiveService.certificateBox!.get("certificate")
     });
     return BaseModel(data: response['data']);
   }
@@ -139,13 +142,13 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
     return BaseModel(data: null,msg: response['message']);
   }
 
-////////
+//////////////////////////////////
   @override
   Future<BaseModel> downloadCertificate() async {
     final response = await apiServices.getCrt(ApiConfig.downloadCertificate);
      return BaseModel(data:response);
   }
-
+//////////////////////////////
 
   @override
   Future<BaseModel> sendCertificate({required String common_name}) async {

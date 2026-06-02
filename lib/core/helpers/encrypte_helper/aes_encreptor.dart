@@ -28,7 +28,6 @@ class AESEncryptHelper{
     HiveService.encryptionBox!.put('aesIV',      base64Encode( iv.bytes));
   }
 
-
   String encrypt(String originalText) {
     final cipher = AESMode.cbc;
 
@@ -39,8 +38,6 @@ class AESEncryptHelper{
 
     return base64Encode(encryptedData);
   }
-
-
 
   //{
   //       'key': base64Encode(key.bytes),
